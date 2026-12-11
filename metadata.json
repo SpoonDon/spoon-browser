@@ -1,0 +1,5 @@
+{
+  "name": "Spoon Browser",
+  "description": "Privacy-focused web browser with multi-tab browsing, password vault, ad blocker, and cleartext HTTP protection.",
+  "requestFramePermissions": []
+}

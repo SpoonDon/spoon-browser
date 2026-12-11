@@ -1,16 +1,28 @@
 {
   "name": "spoon-browser",
-  "version": "3.2.4",
+  "version": "4.0.2",
   "private": true,
-  "description": "Privacy-focused native Android web browser",
+  "type": "module",
+  "description": "Privacy-focused web browser with multi-tab browsing, password vault, ad blocker, and cleartext HTTP protection.",
   "scripts": {
-    "sync": "cap sync android",
-    "build:android": "cd android && ./gradlew assembleDebug",
-    "build:release": "cd android && ./gradlew assembleRelease"
+    "dev": "tsx server.ts",
+    "build": "vite build",
+    "start": "node server.ts",
+    "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.0",
-    "@capacitor/core": "^8.4.0"
+    "@capacitor/core": "^8.4.0",
+    "@types/express": "^5.0.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "express": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.4.0"

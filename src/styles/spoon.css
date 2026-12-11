@@ -1,0 +1,1089 @@
+:root {
+  --bg-oled: #000000;
+  --bg-toolbar: #141414;
+  --bg-address: #222222;
+  --bg-incognito: #3c1f40;
+  --bg-btn: #2a2a2a;
+  --bg-menu: #1e1e20;
+  --bg-dialog: #1b1b1d;
+  --bg-card: #121212;
+  --bg-switcher: #121212;
+  --bg-switcher-bar: #1f1f1f;
+  --bg-switcher-meta: #2d2d2d;
+  --divider: #2c2c2e;
+  --divider-soft: #3a3a3c;
+  --text-primary: #ededed;
+  --text-muted: #8e8e93;
+  --text-dim: #9a9a9a;
+  --icon-color: #b8b8b8;
+  --accent: #4d6bfe;
+  --accent-soft: rgba(77, 107, 254, 0.14);
+  --progress-blue: #8ab4f8;
+  --danger: #ff5a4d;
+  --success: #4caf50;
+  --warn: #ffb74d;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-oled);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  overflow: hidden;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+/* ---- Shell Layout ---- */
+.spoon-app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-oled);
+  position: relative;
+}
+
+/* ---- Toolbar (matches ToolbarController.java) ---- */
+.spoon-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg-toolbar);
+  border-bottom: 1px solid #1e1e1e;
+  z-index: 20;
+  flex-shrink: 0;
+}
+
+.tb-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--bg-btn);
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.tb-btn:hover:not(:disabled) {
+  background: #353535;
+}
+
+.tb-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.tb-tab-indicator {
+  color: #ffffff;
+  font-size: 14px;
+  padding: 6px 8px;
+  background: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-weight: 500;
+}
+
+.tb-tab-indicator:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.tb-tab-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  background: transparent;
+  border: 2px solid #cccccc;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.tb-address-wrap {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.tb-address {
+  width: 100%;
+  background: var(--bg-address);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 10px 38px 10px 16px;
+  font-size: 15px;
+  outline: none;
+  transition: background 0.15s;
+}
+
+.tb-address::placeholder {
+  color: #888888;
+}
+
+.tb-address.incognito {
+  background: var(--bg-incognito);
+}
+
+.tb-address-shield {
+  position: absolute;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #8ab4f8;
+  background: rgba(138, 180, 248, 0.14);
+  padding: 2px 7px;
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.tb-suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #1e1e20;
+  border: 1px solid #2c2c2e;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+  z-index: 90;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.tb-suggestion-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid #262628;
+  padding: 11px 16px;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tb-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.tb-suggestion-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tb-suggestion-title {
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tb-suggestion-url {
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 600px) {
+  .tb-desktop-only {
+    display: none !important;
+  }
+  .tb-tab-badge {
+    display: inline-flex;
+  }
+  .tb-btn.menu-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ---- Browser Viewport ---- */
+.spoon-viewport {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  background: var(--bg-oled);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.spoon-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--progress-blue);
+  z-index: 30;
+  transition: width 0.2s ease, opacity 0.2s ease;
+}
+
+.spoon-webview-frame {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #ffffff;
+  flex: 1;
+}
+
+/* ---- Home Page (HomePageRenderer.java) ---- */
+.spoon-home {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  color: #ffffff;
+  overflow-y: auto;
+  user-select: none;
+}
+
+.spoon-home-header {
+  padding: 56px 20px 24px;
+  text-align: center;
+}
+
+.spoon-home-header h1 {
+  font-size: 42px;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.spoon-home-incognito-tag {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #d6a4e0;
+  background: rgba(60, 31, 64, 0.7);
+  padding: 4px 12px;
+  border-radius: 12px;
+}
+
+.spoon-home-search {
+  width: min(72%, 560px);
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 16px;
+  background: #1a1a1a;
+  color: #ffffff;
+  font-size: 16px;
+  outline: none;
+}
+
+.spoon-home-search:focus {
+  background: #222222;
+}
+
+@media (max-width: 599px) {
+  .spoon-home-search {
+    display: none;
+  }
+}
+
+.spoon-home-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 4px;
+  padding: 16px 16px 48px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.spoon-home-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 4px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: inherit;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.spoon-home-tile:hover,
+.spoon-home-tile:active {
+  background: #181818;
+}
+
+.spoon-home-tile-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 600;
+  overflow: hidden;
+  color: #ffffff;
+}
+
+.spoon-home-tile-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.spoon-home-tile.see-all .spoon-home-tile-icon {
+  background: #1a2547;
+  color: #8fb0ff;
+  font-size: 22px;
+}
+
+.spoon-home-tile-label {
+  margin-top: 6px;
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  color: #b0b0b0;
+}
+
+/* ---- Vault Page (vault.html) ---- */
+.spoon-vault {
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  color: #ffffff;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.spoon-vault-inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.vault-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.vault-header h2 {
+  margin: 0;
+  color: #ffffff;
+}
+
+.vault-btn {
+  background: #222222;
+  border: 1px solid #333333;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: #cccccc;
+  cursor: pointer;
+}
+
+.vault-btn.primary { background: #007bff; color: #fff; border-color: #007bff; }
+.vault-btn.danger { background: #dc3545; color: #fff; border-color: #dc3545; }
+.vault-btn.success { background: #28a745; color: #fff; border-color: #28a745; }
+.vault-btn.tiny { padding: 6px 10px; font-size: 12px; }
+.vault-btn.copied { background: #28a745; border-color: #28a745; color: #fff; }
+
+.vault-search {
+  width: 100%;
+  padding: 14px;
+  background: #121212;
+  border: 1px solid #2d2d2d;
+  border-radius: 10px;
+  font-size: 16px;
+  color: #ffffff;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+.vault-card {
+  background: #121212;
+  border: 1px solid #1f1f1f;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.vault-host {
+  font-weight: 700;
+  font-size: 17px;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.vault-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.vault-field-row + .vault-field-row {
+  border-top: 1px solid #1a1a1a;
+}
+
+.vault-field-label {
+  color: #888888;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.vault-field-value {
+  color: #dddddd;
+  font-size: 15px;
+  word-break: break-all;
+}
+
+.vault-field-value.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  letter-spacing: 1px;
+}
+
+.vault-field-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vault-card-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.vault-card-actions .vault-btn {
+  flex: 1;
+}
+
+/* ---- Cleartext HTTP Interstitial (CleartextInterstitial.java) ---- */
+.spoon-cleartext {
+  width: 100%;
+  height: 100%;
+  background: #1f1f1f;
+  color: #e8eaed;
+  padding: 40px 24px;
+  text-align: center;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.spoon-cleartext-inner {
+  max-width: 420px;
+  width: 100%;
+  margin-top: 40px;
+}
+
+.spoon-cleartext-icon {
+  font-size: 56px;
+  line-height: 1;
+}
+
+.spoon-cleartext h1 {
+  font-size: 22px;
+  font-weight: 600;
+  margin: 24px 0 8px;
+}
+
+.spoon-cleartext-host {
+  color: #8ab4f8;
+  word-break: break-all;
+  font-size: 14px;
+  margin-bottom: 32px;
+}
+
+.spoon-cleartext p {
+  color: #9aa0a6;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0 0 32px;
+}
+
+.spoon-cleartext button {
+  display: block;
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spoon-cleartext .btn-primary { background: #8ab4f8; color: #202124; }
+.spoon-cleartext .btn-secondary { background: #2a2a2a; color: #e8eaed; }
+.spoon-cleartext .btn-tertiary { background: transparent; color: #9aa0a6; border: 1px solid #3a3a3c; }
+
+/* ---- Tab Switcher (layout_tab_switcher.xml & item_tab_card.xml) ---- */
+.spoon-switcher {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-switcher);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+}
+
+.switcher-topbar {
+  height: 56px;
+  background: var(--bg-switcher-bar);
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.switcher-topbar h2 {
+  margin: 0;
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.switcher-cards {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 24px 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-content: center;
+  justify-content: center;
+}
+
+.tab-card {
+  width: min(300px, 78vw);
+  height: min(440px, 60vh);
+  background: #1f1f1f;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.tab-card.active {
+  border-color: var(--accent);
+}
+
+.tab-card:hover {
+  transform: translateY(-2px);
+}
+
+.tab-card-preview {
+  flex: 1;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+}
+
+.tab-card-tile {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 12px;
+}
+
+.tab-card-host {
+  font-size: 13px;
+  color: var(--text-muted);
+  word-break: break-all;
+  max-width: 100%;
+}
+
+.tab-card-incognito {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: var(--bg-incognito);
+  color: #e4b5eb;
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 8px;
+}
+
+.tab-card-meta {
+  height: 56px;
+  background: var(--bg-switcher-meta);
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.tab-card-title {
+  color: #ffffff;
+  font-size: 15px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.tab-card-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: transparent;
+  border: none;
+  color: #aaaaaa;
+  font-size: 16px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tab-card-close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.switcher-bottombar {
+  height: 60px;
+  background: var(--bg-switcher-bar);
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+}
+
+.switcher-bottombar button {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.switcher-bottombar button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.switcher-bottom-sep {
+  width: 1px;
+  background: #2d2d2d;
+}
+
+/* ---- Top-Right Menu Chrome (MainMenuDialog / SettingsDialog / FilterListsDialog) ---- */
+.spoon-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.48);
+  z-index: 150;
+}
+
+.spoon-menu-popup {
+  position: fixed;
+  top: 60px;
+  right: 8px;
+  min-width: 240px;
+  max-width: min(320px, 76vw);
+  max-height: 84vh;
+  overflow-y: auto;
+  background: var(--bg-menu);
+  border-radius: 14px;
+  padding: 6px 0;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+  z-index: 160;
+}
+
+.spoon-menu-summary {
+  padding: 11px 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  white-space: pre-line;
+}
+
+.spoon-menu-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 16px;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.spoon-menu-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.spoon-menu-row.danger {
+  color: var(--danger);
+}
+
+.spoon-menu-row-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--icon-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.spoon-menu-row.danger .spoon-menu-row-icon {
+  color: var(--danger);
+}
+
+.spoon-menu-row-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spoon-menu-check {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.spoon-menu-chevron {
+  color: var(--icon-color);
+  font-size: 18px;
+}
+
+.spoon-menu-divider {
+  height: 1px;
+  background: var(--divider);
+  width: 100%;
+}
+
+/* ---- Centered Modal Chrome (ItemManagerDialog / Downloads / About / SpoonDialog) ---- */
+.spoon-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  z-index: 170;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.spoon-modal {
+  width: min(500px, 92vw);
+  max-height: 82vh;
+  background: var(--bg-dialog);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.8);
+}
+
+.spoon-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px 12px;
+}
+
+.spoon-modal-title {
+  flex: 1;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.spoon-count-badge {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.spoon-modal-close {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 16px;
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.spoon-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.spoon-modal-footer-btn {
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--accent);
+}
+
+.spoon-modal-footer-btn.danger {
+  color: var(--danger);
+}
+
+.spoon-modal-footer-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.spoon-search-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+}
+
+.spoon-search-input {
+  flex: 1;
+  background: #121214;
+  border: 1px solid #2c2c2e;
+  border-radius: 8px;
+  padding: 9px 12px;
+  color: var(--text-primary);
+  font-size: 14px;
+  outline: none;
+}
+
+.spoon-sort-btn {
+  background: #262629;
+  border: 1px solid #333336;
+  color: var(--icon-color);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.spoon-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--divider);
+  cursor: pointer;
+}
+
+.spoon-list-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.spoon-list-row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.spoon-list-row-title {
+  color: var(--text-primary);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.spoon-list-row-sub {
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.spoon-empty {
+  padding: 40px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* ---- Find In Page Floating Bar (MenuController.java) ---- */
+.spoon-find-bar {
+  position: fixed;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(520px, calc(100vw - 32px));
+  background: rgba(18, 18, 18, 0.92);
+  border: 1px solid #333333;
+  border-radius: 24px;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 100;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+}
+
+.spoon-find-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.spoon-find-count {
+  color: #cccccc;
+  font-size: 13px;
+  padding: 0 6px;
+}
+
+.spoon-find-bar button {
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.spoon-find-bar button.close {
+  color: #ff5555;
+  font-weight: 700;
+}
+
+/* ---- Vault Autofill Pill (VaultPillController) ---- */
+.spoon-vault-pill {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e1e20;
+  border: 1px solid var(--accent);
+  color: #ededed;
+  padding: 10px 16px;
+  border-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+  z-index: 40;
+  cursor: pointer;
+}
+
+.spoon-vault-pill-action {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---- Toast ---- */
+.spoon-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  background: #222222;
+  color: #ffffff;
+  padding: 10px 18px;
+  border-radius: 20px;
+  font-size: 13px;
+  border: 1px solid #333333;
+  z-index: 300;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+
+/* ---- Splash Overlay ---- */
+.spoon-splash {
+  position: fixed;
+  inset: 0;
+  background: #202124;
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  animation: spoonSplashFadeOut 0.45s ease 0.55s forwards;
+  pointer-events: none;
+}
+
+.spoon-splash-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+@keyframes spoonSplashFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
